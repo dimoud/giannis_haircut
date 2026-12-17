@@ -1,285 +1,31 @@
 /* ============================================================
-   EXPERTEASE CREDIT BANNER — modular component v4
-   Neutral — works on any dark background.
-   Transparent, no hardcoded background color.
-   Usage:
-     <hr class="ec-rule">
-     <div class="expertease-credit">…</div>
+   ΥΠΟΓΡΑΦΗ EXPERTEASE DESIGNS, v6 (17/12/2026): ίδια σε όλους τους ιστότοπους
+   Μία γραμμή, χωρίς κουμπί. Φόντο, χρώμα και γραμματοσειρά τα παίρνει από το υποσέλιδο της σελίδας.
+   Σήμα σε ασπρόμαυρο. Σε ανοιχτό υποσέλιδο: class="xsig xsig--anoixto".
+   Ρυθμίσεις ανά ιστότοπο: --xsig-font (γραμματοσειρά του ονόματος), --xsig-pad.
    ============================================================ */
-
-:root {
-  --ec-white:   rgba(255,255,255,0.82);
-  --ec-muted:   rgba(255,255,255,0.38);
-  --ec-accent:  rgba(255,255,255,0.65);
-  --ec-cta-col: rgba(255,255,255,0.90);
-  --ec-logo-h:  20px;
-  --ec-font:    inherit;
-}
-
-/* ── separator rule ── */
-hr.ec-rule {
-  border: none;
-  height: 1px;
-  margin: 0 6%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-}
-
-/* ── outer wrapper ── */
-.expertease-credit {
-  position: relative;
-  z-index: 0;
-  isolation: isolate;
-  contain: layout style;
-  background: transparent;
-  overflow: hidden;
-  font-family: var(--ec-font);
-  padding: 0 6%;
-  height: 60px;
-  margin-bottom: 72px;   /* clear the fixed #backToTop button (bottom:32px + ~40px height) */
-}
-
-/* ─────────────────────────────────────────────
-   LAYER A — copyright + "designed by" credit
-   LAYER B — advertisement CTA
-   They alternate: A visible → fade out → B visible → fade out → repeat
-   ───────────────────────────────────────────── */
-
-.ec-layer {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 0 6%;
-}
-
-/* Layer A: credit — visible first */
-.ec-layer--credit {
-  animation: ec-fade-credit 9s ease-in-out 3 both;   /* 3 κύκλοι και σταματά στο credit (ΜΗ-02, WCAG 2.2.2) */
-}
-
-/* Layer B: ad — offset by 4.5s (half cycle) */
-.ec-layer--ad {
-  opacity: 0;
-  animation: ec-fade-ad 9s ease-in-out 3 both;
-}
-
-@keyframes ec-fade-credit {
-  0%,  35%  { opacity: 1; transform: translateY(0); }
-  42%,  57%  { opacity: 0; transform: translateY(-6px); }
-  92%, 100%  { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes ec-fade-ad {
-  0%,  35%  { opacity: 0; transform: translateY(6px); }
-  42%,  57%  { opacity: 1; transform: translateY(0); }
-  92%, 100%  { opacity: 0; transform: translateY(6px); }
-}
-
-/* ── copyright text ── */
-.ec-copy {
-  font-size: 12px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: var(--ec-muted);
-  white-space: nowrap;
-}
-
-/* ── divider dot ── */
-.ec-divider {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.2);
-  flex-shrink: 0;
-}
-
-/* ── "designed by" label ── */
-.ec-label {
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--ec-muted);
-  white-space: nowrap;
-}
-
-/* ── brand link (credit layer) ── */
-.ec-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: inherit;
-  transition: opacity 0.25s;
-}
-
-.ec-brand:hover { opacity: 0.75; }
-
-/* ── logo ── */
-.ec-logo {
-  height: var(--ec-logo-h);
-  width: auto;
-  display: block;
-  opacity: 0.7;
-  transition: opacity 0.3s;
-  filter: brightness(0) invert(1);   /* force white — neutral on any bg */
-}
-
-.ec-brand:hover .ec-logo { opacity: 1; }
-
-/* ── brand name — clean white, no gold ── */
-.ec-name {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--ec-accent);
-  white-space: nowrap;
-  transition: color 0.3s;
-}
-
-.ec-brand:hover .ec-name { color: var(--ec-white); }
-
-/* ─────────────────────────────────────────
-   AD LAYER STYLES
-   ───────────────────────────────────────── */
-
-/* Pulse ring that draws the eye */
-.ec-ad-ring {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-}
-
-.ec-ad-ring::before,
-.ec-ad-ring::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.35);
-}
-
-.ec-ad-ring::after {
-  animation: ec-ring-pulse 2.4s ease-out 3;
-}
-
-@keyframes ec-ring-pulse {
-  0%   { transform: scale(1);   opacity: 0.6; }
-  100% { transform: scale(1.9); opacity: 0;   }
-}
-
-.ec-ad-logo {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ec-ad-logo img {
-  height: 16px;
-  width: auto;
-  filter: brightness(0) invert(1);
-  opacity: 0.85;
-}
-
-/* Ad text group */
-.ec-ad-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.ec-ad-question {
-  font-size: 12px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  color: var(--ec-muted);
-  line-height: 1;
-}
-
-.ec-ad-cta {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  text-decoration: none;
-  color: var(--ec-cta-col);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  white-space: nowrap;
-  transition: color 0.2s;
-}
-
-.ec-ad-cta:hover { color: #fff; }
-
-/* Arrow that slides right on hover */
-.ec-ad-arrow {
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.6;
-  transform: translateX(0);
-  transition: transform 0.25s ease, opacity 0.25s;
-}
-
-.ec-ad-cta:hover .ec-ad-arrow {
-  transform: translateX(4px);
-  opacity: 1;
-}
-
-/* ── shimmer sweep across the whole banner ── */
-.expertease-credit::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -70%;
-  width: 35%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255,255,255,0.04) 40%,
-    rgba(255,255,255,0.07) 50%,
-    rgba(255,255,255,0.04) 60%,
-    transparent 100%
-  );
-  transform: skewX(-12deg);
-  animation: ec-sweep 7s ease-in-out 3;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@keyframes ec-sweep {
-  0%   { left: -70%; opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { left: 160%; opacity: 0; }
-}
-
-/* ── responsive ── */
-@media (max-width: 640px) {
-  .expertease-credit {
-    height: auto;
-    padding: 18px 5% 22px;
-    margin-bottom: 0 !important;  /* page ends here — no white space below */
-  }
-  .ec-layer          { position: relative; inset: auto; padding: 0; flex-direction: column; gap: 6px; }
-  .ec-layer--ad      { display: none; }
-  .ec-layer--credit  { animation: none; opacity: 1; transform: none; }
-  .ec-divider        { display: none; }
-  /* Bigger credits on mobile */
-  .ec-copy  { font-size: 13px; letter-spacing: 1px; }
-  .ec-label { font-size: 12px; letter-spacing: 0.8px; }
-  .ec-name  { font-size: 14px; letter-spacing: 1px; }
-  .ec-logo  { height: 22px; }
-}
-
-/* ── κινητό/τάμπλετ: στόχος αφής ≥44px και γράμματα ≥12px (kinito K2/K3· διόρθωση από nakou, 10/2026) ── */
-.ec-brand { min-height: 44px; display: inline-flex; align-items: center; }
-@media (max-width: 1024px) {
-  .ec-copy, .ec-label, .ec-name, .ec-ad-question, .ec-ad-cta { font-size: 12px; }
-}
+.xsig{position:relative;display:flex;align-items:center;justify-content:center;gap:0 26px;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:var(--xsig-pad,10px 20px);background:var(--xsig-bg,none);color:var(--xsig-color,inherit);font-size:14px;line-height:1.4;letter-spacing:0;text-transform:none;text-align:center;white-space:nowrap}
+.xsig .xsig-copy,.xsig .xsig-by{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:inherit;opacity:.74}
+.xsig .xsig-copy span{font:inherit;letter-spacing:inherit;color:inherit;opacity:1}
+.xsig .xsig-a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
+.xsig .xsig-n{font-family:var(--xsig-font,inherit);font-size:17px;font-weight:600;letter-spacing:0;color:inherit;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s}
+.xsig-m{position:relative;flex:none;display:block;width:30px;height:26px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.xsig-m i{position:absolute;inset:0;background:url(data:image/webp;base64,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) 0 0/100% 100% no-repeat}
+.xsig--anoixto .xsig-m i{background-image:url(data:image/webp;base64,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)}
+.xsig-m i:nth-child(1){clip-path:polygon(0 0,49.8% 0,49.8% 59%,0 90%);--x:-22px;--y:-10px;--r:-50deg}
+.xsig-m i:nth-child(2){clip-path:polygon(49.8% 0,100% 0,100% 90%,49.8% 59%);--x:22px;--y:-10px;--r:50deg}
+.xsig-m i:nth-child(3){clip-path:polygon(49.8% 59%,100% 90%,100% 100%,0 100%,0 90%);--x:0px;--y:22px;--r:24deg}
+.xsig-a:hover .xsig-m,.xsig-a:focus-visible .xsig-m{transform:rotate(120deg)}
+.xsig .xsig-a:hover .xsig-n,.xsig .xsig-a:focus-visible .xsig-n{background-size:100% 1px}
+.xsig-a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+/* Το σήμα συναρμολογείται καθώς φαίνεται η γραμμή. Όπου δεν υποστηρίζεται, και στο κινητό, στέκει έτοιμο. */
+/* σελίδα που αλλάζει γλώσσα επί τόπου: δύο κείμενα, φαίνεται όποιο ταιριάζει στο lang του html */
+html:lang(en) .xsig-el,html:not(:lang(en)) .xsig-en{display:none}
+@supports (animation-timeline:view()){@media(min-width:861px) and (prefers-reduced-motion:no-preference){
+  .xsig{view-timeline:--xsig block}
+  .xsig-m i{animation:xsig-m linear both;animation-timeline:--xsig;animation-range:entry 0% entry 90%}
+}}
+@keyframes xsig-m{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}to{opacity:1;transform:none}}
+@media(max-width:860px){.xsig{gap:0 14px;padding:var(--xsig-pad,8px 12px)}.xsig-l{display:none}}
+@media(max-width:420px){.xsig{gap:0 10px}.xsig .xsig-copy,.xsig .xsig-by{font-size:13px}.xsig .xsig-a{gap:7px}.xsig .xsig-n{font-size:15px}.xsig-m{width:24px;height:21px}}
+@media(prefers-reduced-motion:reduce){.xsig-m,.xsig .xsig-n{transition:none}.xsig-a:hover .xsig-m{transform:none}}

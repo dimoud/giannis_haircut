@@ -216,26 +216,7 @@ def kelyfos(c, path, titlos, perigrafi, soma, energo='', jsonld=None, sxima='sko
       <li><a href="{u(c, '/prosvasimotita/')}">{t(c, 'Προσβασιμότητα', 'Accessibility')}</a></li>
       <li><a href="{c.base}/diaxeirisi/" rel="nofollow">{t(c, 'Διαχείριση', 'Admin')}</a></li></ul></div>
   </div>
-  <hr class="ec-rule">
-  <div class="expertease-credit">
-    <div class="ec-layer ec-layer--credit">
-      <span class="ec-copy">© {date.today().year} {E(t(c, r['onoma'], 'Giannis Hair Salon'))} · {t(c, 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved')}</span>
-      <span class="ec-divider"></span>
-      <a href="https://expertease.eu/webdesign" target="_blank" rel="noopener" class="ec-brand">
-        <span class="ec-label">{t(c, 'Σχεδίαση', 'Design')}</span>
-        <img src="{c.base}/static/logo_expertease.webp" alt="" class="ec-logo" width="20" height="20" loading="lazy">
-        <span class="ec-name">Expertease Designs</span>
-      </a>
-    </div>
-    <div class="ec-layer ec-layer--ad">
-      <div class="ec-ad-ring"><div class="ec-ad-logo"><img src="{c.base}/static/logo_expertease.webp" alt="" width="16" height="16" loading="lazy"></div></div>
-      <div class="ec-ad-text">
-        <span class="ec-ad-question">{t(c, 'Σας αρέσει ο ιστότοπος;', 'Like this website?')}</span>
-        <a href="https://expertease.eu/webdesign" target="_blank" rel="noopener" class="ec-ad-cta"><span>{t(c, 'Φτιάχνουμε και τον δικό σας', 'We can build yours too')}</span>
-          <span class="ec-ad-arrow"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="6.5" x2="11" y2="6.5"/><polyline points="7,2.5 11,6.5 7,10.5"/></svg></span></a>
-      </div>
-    </div>
-  </div>
+  <div class="xsig"><span class="xsig-copy">© {date.today().year}<span class="xsig-l"> {E(t(c, r['onoma'], 'Giannis Hair Salon'))} · {t(c, 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved')}</span></span><a class="xsig-a" href="https://expertease.eu/webdesign" target="_blank" rel="noopener"><span class="xsig-by">{t(c, 'Σχεδίαση ιστοτόπου', 'Website by')}</span><span class="xsig-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="xsig-n">Expertease Designs</span></a></div>
 </footer>
 <nav class="kato-bara" aria-label="{t(c, 'Γρήγορες ενέργειες', 'Quick actions')}">
   <a class="btn" href="{u(c, '/kratisi/')}">{t(c, 'Ραντεβού', 'Book')}</a>
