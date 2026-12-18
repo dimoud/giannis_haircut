@@ -216,7 +216,7 @@ def kelyfos(c, path, titlos, perigrafi, soma, energo='', jsonld=None, sxima='sko
       <li><a href="{u(c, '/prosvasimotita/')}">{t(c, 'Προσβασιμότητα', 'Accessibility')}</a></li>
       <li><a href="{c.base}/diaxeirisi/" rel="nofollow">{t(c, 'Διαχείριση', 'Admin')}</a></li></ul></div>
   </div>
-  <div class="xsig"><span class="xsig-copy">© {date.today().year}<span class="xsig-l"> {E(t(c, r['onoma'], 'Giannis Hair Salon'))} · {t(c, 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved')}</span></span><a class="xsig-a" href="https://expertease.eu/webdesign" target="_blank" rel="noopener"><span class="xsig-by">{t(c, 'Σχεδίαση ιστοτόπου', 'Website by')}</span><span class="xsig-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="xsig-n">Expertease Designs</span></a></div>
+  <div class="xsig"><a class="xsig-a" href="https://expertease.eu/webdesign" target="_blank" rel="noopener"><span class="xsig-by">{t(c, 'Σχεδίαση ιστοτόπου', 'Website by')}</span><span class="xsig-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="xsig-n">Expertease Designs</span></a><span class="xsig-copy"><span class="xsig-l">{t(c, 'Με επιφύλαξη παντός δικαιώματος', 'All rights reserved')} </span>© {date.today().year}<span class="xsig-l"> {E(t(c, r['onoma'], 'Giannis Hair Salon'))}</span></span></div>
 </footer>
 <nav class="kato-bara" aria-label="{t(c, 'Γρήγορες ενέργειες', 'Quick actions')}">
   <a class="btn" href="{u(c, '/kratisi/')}">{t(c, 'Ραντεβού', 'Book')}</a>
