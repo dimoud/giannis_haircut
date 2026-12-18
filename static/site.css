@@ -656,6 +656,8 @@ body.selida-kratisis{background:var(--cream)}
 .epafi-stoixeia{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
 .epafi-til{font:300 28px/1.2 var(--f-d);color:var(--cream);text-decoration:none}
 .epafi .orario{font-size:15px}
+/* οι δύο στήλες τελειώνουν στο ίδιο ύψος: μεγαλώνει το πεδίο του μηνύματος ή το κενό πάνω από τα στοιχεία */
+@media (min-width:901px){.epafi-plegma{align-items:stretch}.epafi-forma,.epafi-plirof{display:flex;flex-direction:column}.epafi-forma .forma{flex:1;display:flex;flex-direction:column}.epafi-forma .forma-pedio:has(textarea){flex:1;display:flex;flex-direction:column}.epafi-forma textarea{flex:1}.epafi-forma .btn{align-self:flex-start}.epafi-forma .forma-katastasi:empty{min-height:0;margin:-20px 0 0}.epafi-stoixeia{margin-top:auto;padding-top:32px}}
 @media (max-width:900px){.epafi-plegma{grid-template-columns:1fr;gap:56px}}
 @media (max-width:560px){.forma-dyo,.epafi-stoixeia{grid-template-columns:1fr}}
 
