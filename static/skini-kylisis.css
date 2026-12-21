@@ -1,0 +1,13 @@
+/* Σκηνή κύλισης (istoselides, δεξιότητα skini-kylisis). Χωρίς JS, στο κινητό και με μειωμένη κίνηση: κανονική ροή, όλα ορατά. */
+.sk{position:relative}
+.sk-pin{position:relative;min-height:min(100svh,760px);overflow:hidden;overflow:clip;contain:paint}
+.sk-stroma{position:absolute;inset:0}
+.sk-stroma>img,.sk-stroma>picture>img,.sk-stroma>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--sk-estiasi,50% 50%)}
+.sk-tainia{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Ποδιά: το κοντινότερο στρώμα κουβαλά το χρώμα της επόμενης ενότητας, ώστε να μη φαίνεται ραφή. */
+.sk-podia{position:absolute;left:0;right:0;top:calc(100% - 1px);height:110vh;background:var(--sk-epomeno,var(--bg,#fff))}
+.sk-metritis{font-variant-numeric:tabular-nums}
+/* Καρφιτσωμένη εκδοχή: μόνο όταν το JS έχει βεβαιωθεί για υπολογιστή με ποντίκι. */
+.sk.sk-kylisi{height:var(--sk-ypsos,360svh)}
+.sk.sk-kylisi>.sk-pin{position:sticky;top:0;height:100svh;min-height:0}
+.sk.sk-energi .sk-stroma{will-change:transform}

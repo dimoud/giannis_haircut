@@ -125,7 +125,7 @@ def jsonld_epixeirisi(c):
                             'inLanguage': 'el', 'actionPlatform': ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform']}},
     }
 
-def kelyfos(c, path, titlos, perigrafi, soma, energo='', jsonld=None, sxima='skoteino', scripts=(), og_eikona='salon', psixoula=None):
+def kelyfos(c, path, titlos, perigrafi, soma, energo='', jsonld=None, sxima='skoteino', scripts=(), og_eikona='salon', psixoula=None, css=()):
     r = c.r
     if og_eikona in c.prosorines:
         og_eikona = 'pm-balayage-meta'
@@ -176,6 +176,7 @@ def kelyfos(c, path, titlos, perigrafi, soma, energo='', jsonld=None, sxima='sko
 {fonts}
 <link rel="stylesheet" href="{u(c, '/static/site.css')}?v={c.ekdosi}">
 <link rel="stylesheet" href="{u(c, '/static/expertease-credit.css')}?v={c.ekdosi}">
+{''.join(f'<link rel="stylesheet" href="{u(c, "/static/" + s)}?v={c.ekdosi}">' for s in css)}
 <script>document.documentElement.classList.add('js');window.SALON={cfg};setTimeout(function(){{document.documentElement.classList.add('kinisi-asfaleia')}},2500)</script>
 {ld_html}
 </head>
@@ -405,101 +406,46 @@ def sel_hero(c, etik, titlos, lead, extra=''):
 
 def selida_arxiki(c):
     r = c.r
-    pms = [a for a in c.anartiseis if a.get('prin') and a.get('meta')][:3]
-    hero = f'''<section class="hero" data-sxima="skoteino" aria-labelledby="hero-t">
-  <canvas class="toufes" data-toufes aria-hidden="true"></canvas>
-  <div class="hero-fonto" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <p class="hero-onoma">{t(c, 'Κομμωτήριο Γιάννης · Πολίχνη Θεσσαλονίκης', 'Giannis Hair Salon · Polichni, Thessaloniki')}</p>
-    <h1 id="hero-t" class="hero-t">{t(c,
-        '<span class="gr"><span>Κάθε πρόσωπο</span></span><span class="gr"><span>έχει τη δική του</span></span><span class="gr"><span><em>χρυσή τομή.</em></span></span>',
-        '<span class="gr"><span>Every face</span></span><span class="gr"><span>has its own</span></span><span class="gr"><span><em>golden ratio.</em></span></span>')}</h1>
-    <p class="hero-lead">{t(c,
-        'Κούρεμα, χρώμα και χτένισμα για άνδρες, γυναίκες και παιδιά, στη Μαυρομιχάλη 15 στην Πολίχνη.',
-        'Cuts, colour and styling for men, women and children at 15 Mavromichali St., Polichni, Thessaloniki.')}</p>
-    {energeies(c, cls='hero-en')}
-    <p class="hero-epomeno" data-epomeno-hero hidden></p>
-  </div>
-  <p class="kyli" aria-hidden="true"><span></span>{t(c, 'Κύλισε', 'Scroll')}</p>
-</section>'''
-    simantika = f'''<section class="enotita simantika" data-sxima="skoteino">
-  <div class="wrap"><ul class="gegonota">
-    <li data-reveal><span class="g-ar">{E(r['vathmologia'] if c.lang == 'el' else r['vathmologia'].replace(',', '.'))}<small>/5</small></span><span class="g-t">{t(c, f"από {r['kritikes_plithos']} κριτικές στο Google", f"from {r['kritikes_plithos']} Google reviews")}</span></li>
-    <li data-reveal><span class="g-ar">3</span><span class="g-t">{t(c, 'κομμωτές, κλείνεις με όποιον θέλεις', 'stylists, book with the one you like')}</span></li>
-    <li data-reveal><span class="g-ar">09–21</span><span class="g-t">{t(c, 'Τρίτη έως Παρασκευή · Σάββατο 09–17', 'Tuesday to Friday · Saturday 09–17')}</span></li>
-    <li data-reveal><span class="g-ar">{t(c, 'Όλοι', 'All')}</span><span class="g-t">{t(c, 'άνδρες, γυναίκες και παιδιά', 'men, women and children')}</span></li>
-  </ul></div>
-</section>'''
-    analogies = [
-        (t(c, 'Το πρόσωπο', 'Your face'), t(c, 'Σχήμα, χαρακτηριστικά και γραμμή του λαιμού ορίζουν το μήκος και τον όγκο.', 'Shape, features and the line of the neck set the length and volume.')),
-        (t(c, 'Η τρίχα', 'Your hair'), t(c, 'Πάχος, πυκνότητα και παλιές βαφές ορίζουν την τεχνική και το προϊόν.', 'Thickness, density and past colour set the technique and the product.')),
-        (t(c, 'Η μέρα σου', 'Your day'), t(c, 'Το κούρεμα πρέπει να στέκει και όταν το φτιάχνεις στο σπίτι, σε λίγα λεπτά.', 'The cut has to hold when you style it at home, in a few minutes.')),
+    r_btn = f'''<div class="kou"><a class="btn" href="{u(c, '/kratisi/')}">{t(c, 'Κλείσε ραντεβού', 'Book now')}</a><a class="btn" href="tel:{r['tilefono_e164']}">{t(c, 'Κάλεσε', 'Call')} {E(r['tilefono'])}</a></div>'''
+    # Σκηνή κύλισης σε τρεις πράξεις (static/skini.js). Οι μορφές είναι αποκομμένες (διαφανές φόντο): sk-<όνομα>-prin/meta-720/1200.
+    # Για νέα φωτογραφία: ζεύγος με ίδια στάση και κάδρο 4:5, αποκοπή φόντου, σβήσιμο στο κάτω 20 %.
+    praxeis = [
+        ('balayage', 'balayage', t(c, 'Φως', 'Light'), '25vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Φως ζωγραφισμένο με το χέρι.', 'Light painted by hand.'),
+         t(c, 'Το balayage απλώνεται με πινέλο, τούφα τούφα, εκεί όπου θα έπεφτε ο ήλιος. Η ρίζα μένει φυσική και μεγαλώνει χωρίς γραμμή.', 'Balayage is applied with a brush, section by section, where the sun would naturally catch. The roots stay natural and grow out without a line.'),
+         t(c, 'Μετά: balayage σε καστανά μαλλιά', 'After: balayage on brown hair')),
+        ('copper', 'entona', t(c, 'Χρώμα', 'Colour'), '23vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Από το ξεθωριασμένο στο χάλκινο.', 'From faded to copper.'),
+         t(c, 'Πρώτα ισορροπούμε τη βάση και μετά χτίζουμε τον τόνο σε στρώσεις. Έτσι το χάλκινο μένει ζεστό και στο φως της μέρας.', 'We first even out the base, then build the tone in layers. That way the copper stays warm in daylight too.'),
+         t(c, 'Μετά: χάλκινο χρώμα σε μακριά ίσια μαλλιά', 'After: copper colour on long straight hair')),
+        ('fade', 'fade', t(c, 'Γραμμή', 'Contour'), '20vw' if c.lang == 'el' else '22vw', t(c, 'Ανδρικό, fade', 'Men, fade'), t(c, 'Ανδρικό κούρεμα', 'Men’s haircut'),
+         t(c, 'Η μηχανή ανεβαίνει σε διαβαθμίσεις και η μετάβαση δένει με ψαλίδι και χτένα. Στην κορυφή κρατάμε υφή.', 'The clipper works up in grades and the blend is finished with scissors and comb. We keep texture on top.'),
+         t(c, 'Μετά: ανδρικό fade με υφή στην κορυφή', 'After: men’s fade with texture on top')),
     ]
-    idea = f'''<section class="enotita idea" data-sxima="skoteino" aria-labelledby="id-t">
-  <div class="wrap idea-kef">
-    {etiketa(t(c, 'Η ιδέα', 'The idea'))}
-    <h2 id="id-t" class="dilosi" data-reveal>{t(c, 'Ένα κούρεμα είναι<br class="d"> <em>θέμα αναλογίας.</em>', 'A haircut is<br class="d"> <em>a matter of proportion.</em>')}</h2>
-  </div>
-  <div class="wrap idea-plegma">
-    <div class="idea-keim">
-      <p class="hero-lead" data-reveal>{t(c,
-        'Χρυσή τομή λέγεται η αναλογία που δείχνει σωστή χωρίς να χρειάζεται εξήγηση. Την όρισε πρώτος ο Ευκλείδης, στα «Στοιχεία». Εμείς την ψάχνουμε σε κάθε κούρεμα, κοιτώντας τρία πράγματα.',
-        'The golden ratio is the proportion that looks right without needing an explanation. Euclid was the first to define it, in the Elements. We look for it in every haircut, starting from three things.')}</p>
-      <ol class="analogies">{''.join(f'<li data-reveal><h3 class="ypotitlos">{E(h)}</h3><p>{E(x)}</p></li>' for h, x in analogies)}</ol>
-    </div>
-    <div class="idea-spira" data-spira>{spira_svg('spira-megali', gid='xg-idea')}</div>
-  </div>
-</section>'''
-    # πριν/μετά δίπλα σε κείμενο: γυναικείο → ανδρικό, εναλλάξ αριστερά-δεξιά
-    keim_al = {
-        'balayage': (t(c, 'Γυναικείο · Χρώμα', 'Women · Colour'), t(c, 'Φως ζωγραφισμένο<br class="d"> με το χέρι.', 'Light painted<br class="d"> by hand.'),
-                     t(c, 'Το balayage απλώνεται με πινέλο, τούφα τούφα, εκεί όπου θα έπεφτε ο ήλιος. Η ρίζα μένει φυσική, οπότε μεγαλώνει χωρίς γραμμή και η επόμενη επίσκεψη μπορεί να περιμένει.',
-                       'Balayage is applied with a brush, section by section, where the sun would naturally catch. The roots stay natural, so they grow out without a line and your next visit can wait.')),
-        'entona': (t(c, 'Γυναικείο · Χρώμα', 'Women · Colour'), t(c, 'Από το ξεθωριασμένο<br class="d"> στο χάλκινο.', 'From faded<br class="d"> to copper.'),
-                   t(c, 'Όταν ένα χρώμα έχει ξεθωριάσει, πρώτα ισορροπούμε τη βάση και μετά χτίζουμε τον τόνο σε στρώσεις. Έτσι το χάλκινο μένει ζεστό και στο φως της μέρας, όχι μόνο κάτω από τα φώτα του κομμωτηρίου.',
-                     'When colour has faded, we first even out the base, then build the tone in layers. That way the copper stays warm in daylight too, not just under the salon lights.')),
-        'fade': (t(c, 'Ανδρικό · Fade', 'Men · Fade'), t(c, 'Ανδρικό κούρεμα', 'Men’s haircut'),
-                 t(c, 'Η μηχανή ανεβαίνει σε διαβαθμίσεις, από το δέρμα ως το μήκος της κορυφής, και η μετάβαση δένει με ψαλίδι και χτένα. Στην κορυφή κρατάμε υφή, για να στέκει και με λίγο προϊόν.',
-                   'The clipper works up in grades from skin to the length on top, and the blend is finished with scissors and comb. We keep texture on top so it holds with very little product.')),
-    }
-    seira_al = sorted(pms, key=lambda a: ['balayage', 'entona', 'fade'].index(a['ypiresia']) if a['ypiresia'] in keim_al else 9)
-    def seira(i, a):
-        g, y = c.ymap[a['ypiresia']]
-        kat, tit, kei = keim_al.get(a['ypiresia'], (L(c, g, 'titlos'), E(L(c, a, 'titlos')), L(c, a, 'keimeno')))
-        return f'''<article class="al-seira{' al-antistrofi' if i % 2 else ''}" data-al>
-    <div class="al-sticky">
-      <div class="al-foto">{sygkrisi(c, a, lazy=True, sizes='(max-width: 1068px) 100vw, 64vw')}</div>
-      <div class="al-keim">
-        <p class="al-kat"><span class="al-ar">0{i + 1}</span>{E(kat)}</p>
-        <h3 class="al-t">{tit}</h3>
-        <p class="al-p">{E(kei)}</p>
-        <a class="syndesmos" href="{u(c, '/kratisi/?y=' + y['id'])}">{t(c, 'Κλείσε αυτή την υπηρεσία ›', 'Book this service ›')}</a>
-      </div>
-    </div>
-  </article>'''
-    allages = f'''<section class="allages" data-sxima="skoteino" aria-labelledby="al-t">
-  <div class="wrap al-kef">
-    {etiketa(t(c, 'Πριν και μετά', 'Before and after'))}
-    <h2 id="al-t" class="dilosi" data-reveal>{t(c, 'Η αλλαγή<br class="d"> <em>γίνεται μπροστά σου.</em>', 'Watch the change<br class="d"> <em>happen.</em>')}</h2>
-  </div>
-  {''.join(seira(i, a) for i, a in enumerate(seira_al))}
-</section>'''
-    kartes = ''.join(f'''<article class="kf-karta" data-reveal>
-      <a class="kf-foto" href="{u(c, '/ypiresies/' + g['slug'] + '/')}" tabindex="-1" aria-hidden="true">{eikona(c, g['foto'], L(c, g, 'titlos_plires'), 'kf-img', sizes='(max-width: 734px) 100vw, 44vw', vt='yp-' + g['id'])}</a>
-      <div class="kf-keim">
-        <p class="kf-kat"><span class="kf-ar">0{i + 1}</span>{E(L(c, g, 'titlos'))}</p>
-        <h3 class="kf-t"><a href="{u(c, '/ypiresies/' + g['slug'] + '/')}">{E(L(c, g, 'titlos_plires'))}</a></h3>
-        <p class="kf-lead">{E(L(c, g, 'lead'))}</p>
-        <a class="syndesmos" href="{u(c, '/ypiresies/' + g['slug'] + '/')}">{t(c, 'Δες την υπηρεσία ›', 'See the service ›')}</a>
-      </div>
-    </article>''' for i, g in enumerate(c.yp['omades']))
-    ypiresies = f'''<section class="enotita kefalaia" data-sxima="skoteino" aria-labelledby="kf-t">
-  <div class="wrap">
-    {etiketa(t(c, 'Υπηρεσίες', 'Services'))}
-    <h2 id="kf-t" class="dilosi" data-reveal>{t(c, 'Τέσσερα κεφάλαια,<br class="d"> <em>από το ψαλίδι ως τη θεραπεία.</em>', 'Four chapters,<br class="d"> <em>from scissors to treatment.</em>')}</h2>
-    <div class="kf-plegma">{kartes}</div>
-  </div>
-</section>'''
+    def morfi(k, alt, proti):
+        def im(v, al):
+            b = '/meson/eikones/sk-' + k + '-' + v
+            return (f'<img src="{u(c, b + "-720.webp")}" srcset="{u(c, b + "-720.webp")} 720w, {u(c, b + "-1200.webp")} 1200w" '
+                    f'sizes="(min-width: 1069px) 68svh, 100vw" width="720" height="900" alt="{E(al)}" decoding="async"{proti}>')
+        return (f'<div class="morfi"><div class="w-prin" aria-hidden="true">{im("prin", "")}</div><div class="w-meta">{im("meta", alt)}</div>'
+                f'<span class="grammi" aria-hidden="true"><b>{t(c, "Μετά", "After")}</b><b>{t(c, "Πριν", "Before")}</b></span></div><div class="vasi"></div>')
+    def praxi(i, x):
+        k, yid, lex, lm, eid, tit, kei, alt = x
+        onoma = f'<p class="lexi lexi-onoma" style="--l:23vw" aria-hidden="true"><span>{t(c, "Γιάννης", "Giannis")}</span></p>' if i == 0 else ''
+        return f'''<article class="praxi p{i + 1}"><div class="fos"></div>{onoma}<p class="lexi" data-l="{lm}" style="--l:{lm}" aria-hidden="true"><span>{lex}</span></p>
+  {morfi(k, alt, ' fetchpriority="high"' if i == 0 else '')}
+  <div class="lez"><div class="a"><p class="eid">{E(eid)}</p><h2>{E(tit)}</h2></div><div class="b"><p class="kei">{E(kei)}</p><p><a class="syndesmos" href="{u(c, '/kratisi/?y=' + yid)}">{t(c, 'Κλείσε αυτή την υπηρεσία ›', 'Book this service ›')}</a></p></div></div></article>'''
+    skini = f'''<section class="sk" id="skini" aria-label="{t(c, 'Τρεις αλλαγές: balayage, χάλκινο, ανδρικό κούρεμα', 'Three changes: balayage, copper, men’s haircut')}"><div class="sk-pin">
+  <div class="eis"><h1>{t(c, 'Κάθε πρόσωπο έχει τη δική του <em>χρυσή τομή.</em>', 'Every face has its own <em>golden ratio.</em>')}</h1><div class="dex"><p>{t(c,
+        'Κούρεμα, χρώμα και χτένισμα για άνδρες, γυναίκες και παιδιά, στη Μαυρομιχάλη 15 στην Πολίχνη.',
+        'Cuts, colour and styling for men, women and children at 15 Mavromichali St., Polichni, Thessaloniki.')}</p>{r_btn}</div></div>
+  {''.join(praxi(i, x) for i, x in enumerate(praxeis))}
+  <canvas class="kourtina" aria-hidden="true"></canvas>
+</div></section>'''
+    perig = {'kourema': t(c, 'Γυναικείο, ανδρικό και παιδικό, με γραμμή που ακολουθεί το πρόσωπο.', 'Women, men and children, with a line that follows the face.'),
+             'vafes-balayage': t(c, 'Από τη βαφή ρίζας ως το balayage, το ombré και τα έντονα χρώματα.', 'From root colour to balayage, ombré and vivid shades.'),
+             'xtenisma': t(c, 'Για κάθε μέρα, και βραδινό που κρατά ως το τέλος της βραδιάς.', 'For every day, and evening styles that last the night.'),
+             'therapeies': t(c, 'Κερατίνη, Olaplex και αναδόμηση για ταλαιπωρημένα μαλλιά.', 'Keratin, Olaplex and repair for damaged hair.')}
+    pana = ''.join(f'''<li class="pano"><a href="{u(c, '/ypiresies/' + g['slug'] + '/')}">{eikona(c, g['foto'], '', sizes='(max-width: 1068px) 50vw, 45vw', vt='yp-' + g['id'])}<div><h3>{E(L(c, g, 'titlos_plires'))}</h3><p>{E(perig.get(g['slug']) or L(c, g, 'lead'))}</p></div></a></li>''' for g in c.yp['omades'])
+    ypiresies = f'''<section class="pana" data-sxima="skoteino" aria-labelledby="kf-t"><h2 id="kf-t" data-reveal>{t(c, 'Από το ψαλίδι <em>ως τη θεραπεία.</em>', 'From scissors <em>to treatment.</em>')}</h2><ul>{pana}</ul></section>'''
     st = [[], [], []]
     for i, a in enumerate(c.anartiseis[:9]):
         st[i % 3].append(kartela_anartisis(c, a))
@@ -540,11 +486,11 @@ def selida_arxiki(c):
   <div class="wrap"><p class="proionta" data-reveal><span>{t(c, 'Δουλεύουμε με', 'We work with')}</span> {' · '.join(E(p) for p in r['proionta'])}</p></div>
 </section>'''
     pragmatikes = [a for a in c.anartiseis if not a.get('prosorini')]
-    soma = hero + idea + allages + ypiresies + (douleies if len(pragmatikes) >= 3 else '') + empistosyni + omada + epafi(c)
+    soma = skini + ypiresies + (douleies if len(pragmatikes) >= 3 else '') + empistosyni + omada + epafi(c)
     return kelyfos(c, '/', t(c, f"{r['onoma']} · Κομμωτήριο στην Πολίχνη Θεσσαλονίκης", 'Giannis Hair Salon · Hairdresser in Polichni, Thessaloniki'),
                    t(c, 'Κομμωτήριο στην Πολίχνη Θεσσαλονίκης για άνδρες, γυναίκες και παιδιά: κουρέματα, fade, βαφές, balayage, χτενίσματα, κερατίνη. Online ραντεβού.',
                      'Hair salon in Polichni, Thessaloniki, for men, women and children: cuts, fades, colour, balayage, styling, keratin. Book online.'),
-                   soma, scripts=('toufes-mixani.js', 'toufes.js', 'skines.js', 'epomeno.js', 'forma.js'))
+                   soma, scripts=('skini-kylisis.js', 'skini-gl.js', 'skini.js', 'skines.js', 'epomeno.js', 'forma.js'), css=('skini-kylisis.css', 'skini.css'))
 
 def melos(c, k, megalo=False):
     on = L(c, k, 'onoma')
