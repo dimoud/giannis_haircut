@@ -49,7 +49,7 @@ html,body{overflow-x:clip}
  .lez>div{position:absolute;bottom:13svh;width:min(310px,21vw)}
  .lez .a{left:max(6.5vw,calc(50% - 710px))}.lez .b{right:max(6.5vw,calc(50% - 710px))}
  .lez h2{font-size:clamp(32px,2.9vw,46px)}.lez .kei{margin:0 0 16px;font-size:17px}
- .eis{padding:140px 6.5vw 60px}
+ .eis{isolation:isolate;padding:140px 6.5vw 60px}
  .sk-kylisi .eis{position:absolute;inset:0;padding:0;text-align:left}
  .sk-kylisi .eis h1{position:absolute;left:max(6.5vw,calc(50% - 710px));bottom:13svh;width:min(340px,23vw);font-size:clamp(34px,3.2vw,50px)}
  .sk-kylisi .eis .dex{position:absolute;right:max(6.5vw,calc(50% - 710px));bottom:13svh;width:min(310px,21vw)}
@@ -86,3 +86,30 @@ html,body{overflow-x:clip}
 }}
 @keyframes pano-ano{from{transform:translate3d(0,var(--ap,8vh),0)}to{transform:none}}
 @keyframes pano-vathos{from{translate:0 -14%}to{translate:0 0}}
+/* Πρώτη οθόνη: εικονίδια και διακοσμητικά. Στον υπολογιστή μόνο τα εικονίδια των κουμπιών λείπουν (η σκηνή έχει δική της σύνθεση). */
+.eis .ik{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.eis-mallia,.eis-kampyli,.eis-y{display:none}
+.eis-kampyli path{fill:none;stroke:#e9c66a;stroke-width:1.4;vector-effect:non-scaling-stroke}
+@media (max-width:1068px){
+ .eis{isolation:isolate;padding:clamp(150px,22svh,190px) 20px 0;text-align:left;overflow:hidden;overflow:clip;display:flex;flex-direction:column;box-sizing:border-box}
+ .eis-mallia{display:block;position:absolute;right:0;top:0;height:min(86svh,760px);width:auto;max-width:none;z-index:-2;pointer-events:none}
+ .eis-kampyli{display:block;position:absolute;left:0;width:100%;pointer-events:none;filter:drop-shadow(0 0 6px #f0c76080)}
+ .eis-k1{top:82px;height:52px}.eis-k2{bottom:0;height:90px;opacity:.85}
+ .eis h1{font-size:clamp(40px,12.4vw,62px);line-height:1.04;max-width:7.6em;text-shadow:0 2px 18px #14100b}
+ .eis h1 em{font-style:italic}
+ .eis h1::after{content:"";display:block;width:120px;height:1px;margin-top:26px;background:linear-gradient(90deg,#e9c66a,#e9c66a00)}
+ .eis p{margin:22px 0 0;max-width:22em;text-shadow:0 1px 12px #14100b}
+ .eis .kou{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:none;margin:30px 0 0}
+ .eis .kou .btn{gap:8px;padding:8px 10px;min-height:64px;line-height:1.15;text-align:left;font-size:15px;white-space:nowrap}
+ .eis .kou .ik{width:21px;height:21px}
+ .eis .kou .btn b{display:block;font-weight:700}
+ .eis-y{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(34px,6svh,56px) -6px 0;padding-bottom:clamp(90px,14svh,140px)}
+ .eis::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#14100bf2 0,#14100bb8 44%,#14100b00 72%)}
+ .eis .kou,.eis-y{max-width:560px}
+ .eis-y a{display:grid;justify-items:center;gap:10px;padding:6px 2px;color:#efe7d7;text-decoration:none;font-size:14px;text-align:center}
+ .eis-y a+a{border-left:1px solid #e9c66a40}
+ .eis-y .ik{width:36px;height:36px;stroke:#e2bd62;stroke-width:1.3}
+}
+@media (max-width:359px){.eis .kou{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1069px){.eis .kou .ik{display:none}.eis .kou .btn b{font-weight:inherit}}
+@media (max-width:389px){.eis .kou .btn{font-size:13.5px;gap:6px;padding:8px}.eis .kou .ik{width:18px;height:18px}}

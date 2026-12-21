@@ -406,7 +406,15 @@ def sel_hero(c, etik, titlos, lead, extra=''):
 
 def selida_arxiki(c):
     r = c.r
-    r_btn = f'''<div class="kou"><a class="btn" href="{u(c, '/kratisi/')}">{t(c, 'Κλείσε ραντεβού', 'Book now')}</a><a class="btn" href="tel:{r['tilefono_e164']}">{t(c, 'Κάλεσε', 'Call')} {E(r['tilefono'])}</a></div>'''
+    IK = {'kal': '<path d="M4 7h16v13H4zM4 11h16M8 4v5M16 4v5"/>', 'til': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+          'kourema': '<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 19 3M16 16 5 3"/>',
+          'vafes-balayage': '<path d="M3 12h15a7.5 7.5 0 0 1-15 0zM13 12l7-9M18 6l2 2"/>',
+          'xtenisma': '<path d="M15 3c-5 0-8 4-8 9 0 4-2 6-4 8 4 0 7-2 8-5M15 3c4 0 6 3 6 7 0 5-3 8-2 11M12 8c-1 3 0 6 2 8"/>',
+          'therapeies': '<path d="M12 20c-4-3-5-8-0-14 5 6 4 11 0 14zM12 20c-5 0-9-3-9-8 3 0 6 2 7 4M12 20c5 0 9-3 9-8-3 0-6 2-7 4"/>'}
+    def ik(k): return f'<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">{IK[k]}</svg>'
+    EIS_Y = [('kourema', t(c, 'Κουρέματα', 'Cuts')), ('vafes-balayage', t(c, 'Βαφές', 'Colour')), ('xtenisma', t(c, 'Χτενίσματα', 'Styling')), ('therapeies', t(c, 'Θεραπείες', 'Treatments'))]
+    eis_ypiresies = '<nav class="eis-y" aria-label="' + t(c, 'Υπηρεσίες', 'Services') + '">' + ''.join(f'<a href="{u(c, "/ypiresies/" + s + "/")}">{ik(s)}<span>{n}</span></a>' for s, n in EIS_Y) + '</nav>'
+    r_btn = f'''<div class="kou"><a class="btn" href="{u(c, '/kratisi/')}">{ik('kal')}{t(c, 'Κλείσε ραντεβού', 'Book now')}</a><a class="btn" href="tel:{r['tilefono_e164']}">{ik('til')}<span>{t(c, 'Κάλεσε', 'Call')} <b>{E(r['tilefono'])}</b></span></a></div>'''
     # Σκηνή κύλισης σε τρεις πράξεις (static/skini.js). Οι μορφές είναι αποκομμένες (διαφανές φόντο): sk-<όνομα>-prin/meta-720/1200.
     # Για νέα φωτογραφία: ζεύγος με ίδια στάση και κάδρο 4:5, αποκοπή φόντου, σβήσιμο στο κάτω 20 %.
     praxeis = [
@@ -435,9 +443,9 @@ def selida_arxiki(c):
   {morfi(k, alt, ' fetchpriority="high"' if i == 0 else '')}
   <div class="lez"><div class="a"><p class="eid">{E(eid)}</p><h2>{E(tit)}</h2></div><div class="b"><p class="kei">{E(kei)}</p><p><a class="syndesmos" href="{u(c, '/kratisi/?y=' + yid)}">{syn}</a></p></div></div></article>'''
     skini = f'''<section class="sk" id="skini" aria-label="{t(c, 'Τρεις αλλαγές: balayage, χάλκινο, ανδρικό κούρεμα', 'Three changes: balayage, copper, men’s haircut')}"><div class="sk-pin">
-  <div class="eis"><h1>{t(c, 'Κομμωτήριο στην Πολίχνη, <em>για όλη την οικογένεια.</em>', 'A hair salon in Polichni, <em>for the whole family.</em>')}</h1><div class="dex"><p>{t(c,
+  <div class="eis"><svg class="eis-kampyli eis-k1" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8C60 40 160 52 240 34S360 4 400 2" /></svg><img class="eis-mallia" src="{u(c, '/meson/eikones/eis-mallia-420.webp')}" srcset="{u(c, '/meson/eikones/eis-mallia-420.webp')} 420w, {u(c, '/meson/eikones/eis-mallia-800.webp')} 800w" sizes="60vw" width="420" height="1050" alt="" fetchpriority="high"><h1>{t(c, 'Κομμωτήριο <em>Γιάννης</em>', 'Giannis <em>Hair Salon</em>')}</h1><div class="dex"><p>{t(c,
         'Κουρέματα, βαφές, χτενίσματα και θεραπείες. Θα μας βρεις Μαυρομιχάλη 15 και Ευκλείδη.',
-        'Cuts, colour, styling and treatments. You’ll find us at 15 Mavromichali and Efkleidou St., Thessaloniki.')}</p>{r_btn}</div></div>
+        'Cuts, colour, styling and treatments. You’ll find us at 15 Mavromichali and Efkleidou St., Thessaloniki.')}</p>{r_btn}</div>{eis_ypiresies}<svg class="eis-kampyli eis-k2" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C90 66 180 40 260 30S370 16 400 14" /><path d="M40 80C140 70 230 52 300 44S380 36 400 36" /></svg></div>
   {''.join(praxi(i, x) for i, x in enumerate(praxeis))}
   <canvas class="kourtina" aria-hidden="true"></canvas>
 </div></section>'''
