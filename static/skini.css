@@ -7,16 +7,16 @@ html,body{overflow-x:clip}
 .morfi.gl canvas{display:block}.morfi.gl>div{visibility:hidden!important}
 .lexi .gr{padding:.12em .16em .2em;margin:0 -.16em}
 .morfi.gl .grammi{display:none}
-#skini{--sk-ypsos:680svh;background:var(--ink);color:var(--cream)}
+#skini{--sk-ypsos:820svh;background:var(--ink);color:var(--cream)}
 #skini .sk-pin{min-height:0}
 .praxi{position:relative;overflow:hidden;overflow:clip}
 .fos{position:absolute;inset:0;pointer-events:none}
 .fos::before{content:"";position:absolute;left:50%;top:44%;width:min(1500px,150vw);aspect-ratio:1.35;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--f1),var(--f2) 42%,transparent)}
 .p1{--f1:#a9772f;--f2:#4a3216}.p2{--f1:#a8461a;--f2:#4a1f10}.p3{--f1:#86795a;--f2:#383021}
-.lexi{position:absolute;left:0;right:0;margin:0;text-align:center;font:italic 300 var(--lm,40vw)/1 var(--f-d);letter-spacing:-.03em;white-space:nowrap;pointer-events:none;top:76px}
+.lexi{position:relative;margin:0;padding-top:56px;transform-origin:0 0;text-align:center;font:italic 300 var(--lm,40vw)/1 var(--f-d);letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
 .lexi span{display:inline-block;padding:.12em .14em .2em;background:linear-gradient(180deg,#fff0bd,#e6bf57 45%,#a97a22 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lexi-onoma{display:none}.p2 .lexi{--lm:31vw}.p3 .lexi{--lm:27vw}
-.morfi{position:relative;aspect-ratio:4/5;width:min(100%,560px);margin:0 auto}
+.morfi{position:relative;margin-top:-10px!important;aspect-ratio:4/5;width:min(100%,560px);margin:0 auto}
 .morfi div,.morfi img{position:absolute;inset:0;width:100%;height:100%}
 .morfi div{overflow:hidden}
 .w-prin{visibility:hidden}
@@ -39,7 +39,11 @@ html,body{overflow-x:clip}
 .lez a,.pano a{color:#ecc865}
 @media (min-width:1069px){
  .praxi{height:100svh}
- .praxi .lexi{--lm:min(var(--l),50svh);top:8svh}
+ /* ακίνητη εκδοχή (μειωμένη κίνηση, χωρίς JS): μικρή λέξη αριστερά από τη μορφή */
+ .praxi .lexi{position:absolute;padding:0;left:max(6.5vw,calc(50% - 710px));top:26svh;--lm:min(7.4vw,14svh)}.p3 .lexi{--lm:min(5.8vw,11svh)}
+ .sk-kylisi .praxi .lexi{--lm:min(var(--l),38svh);left:0;right:0;top:max(8svh,72px)}
+ .sk-kylisi .p2 .lexi,.sk-kylisi .p3 .lexi{--lm:min(var(--l),58svh)}
+ .morfi{margin-top:0!important}
  .morfi{position:absolute;bottom:0;left:50%;margin:0;height:min(84svh,76vw);width:auto;transform:translateX(-50%)}
  .lez{position:absolute;inset:0;padding:0;text-align:left}
  .lez>div{position:absolute;bottom:13svh;width:min(310px,21vw)}

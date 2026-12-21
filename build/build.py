@@ -410,7 +410,7 @@ def selida_arxiki(c):
     # Σκηνή κύλισης σε τρεις πράξεις (static/skini.js). Οι μορφές είναι αποκομμένες (διαφανές φόντο): sk-<όνομα>-prin/meta-720/1200.
     # Για νέα φωτογραφία: ζεύγος με ίδια στάση και κάδρο 4:5, αποκοπή φόντου, σβήσιμο στο κάτω 20 %.
     praxeis = [
-        ('balayage', 'balayage', t(c, 'Φως', 'Light'), '25vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Φως ζωγραφισμένο με το χέρι.', 'Light painted by hand.'),
+        ('balayage', 'balayage', t(c, 'Φως', 'Light'), '24vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Φως ζωγραφισμένο με το χέρι.', 'Light painted by hand.'),
          t(c, 'Το balayage απλώνεται με πινέλο, τούφα τούφα, εκεί όπου θα έπεφτε ο ήλιος. Η ρίζα μένει φυσική και μεγαλώνει χωρίς γραμμή.', 'Balayage is applied with a brush, section by section, where the sun would naturally catch. The roots stay natural and grow out without a line.'),
          t(c, 'Μετά: balayage σε καστανά μαλλιά', 'After: balayage on brown hair')),
         ('copper', 'entona', t(c, 'Χρώμα', 'Colour'), '23vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Από το ξεθωριασμένο στο χάλκινο.', 'From faded to copper.'),

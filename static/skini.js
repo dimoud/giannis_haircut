@@ -1,8 +1,9 @@
 /* Αρχική: η κύλιση αλλάζει τα μαλλιά μπροστά στον επισκέπτη, σε τρεις πράξεις.
- * 0,00–0,04 ακίνητη πρώτη οθόνη · 0,04–0,15 το όνομα φεύγει γράμμα γράμμα, έρχεται το «Φως»
- * 0,13–0,29 balayage σε τούφες · 0,32–0,47 κουρτίνα χάλκινη (αλλαγή πράξης στο 0,395)
- * 0,48–0,62 χάλκινο · 0,65–0,79 κουρτίνα σκούρα (αλλαγή στο 0,72) · 0,80–0,93 fade · ως 1,00 στάση
- * Κινητό: κάθε μορφή αλλάζει μία φορά με χρόνο, όταν φανεί. Χωρίς WebGL2: ευθεία γραμμή και σβήσιμο. */
+ * Κανόνας: η λέξη δεν κρύβεται ποτέ πίσω από τη μορφή. Κάθε πράξη: λέξη μεγάλη και ολόκληρη (η μορφή δεν
+ * έχει μπει) → η λέξη μικραίνει και πάει αριστερά → ανεβαίνει η μορφή → αλλάζει το χρώμα.
+ * 0,00–0,10 το όνομα · 0,08–0,15 «Φως» · 0,145–0,235 άκρη/μορφή · 0,23–0,345 balayage · 0,36–0,48 κουρτίνα (αλλαγή 0,42)
+ * 0,49–0,60 άκρη/μορφή · 0,59–0,69 χάλκινο · 0,70–0,81 κουρτίνα (αλλαγή 0,755) · 0,82–0,91 άκρη/μορφή · 0,90–0,985 fade
+ * Κινητό: λέξη πάνω, μορφή από κάτω· αλλάζει μία φορά με χρόνο. Χωρίς WebGL2: ευθεία γραμμή και σβήσιμο. */
 (function () {
   var K = window.SkiniKylisis, G = window.SkiniGL, S = document.getElementById('skini'); if (!K || !S) return;
   document.documentElement.classList.add('js-ok');
@@ -22,6 +23,8 @@
 
   // όπου υπάρχουν μαλλιά στο κάδρο: x από, x έως, y έως, ένταση λάμψης
   var ZONES = [[.20, .82, .76, 1], [.23, .80, 1.0, 1], [.06, .97, .60, .55]];
+
+  var KORYFI = [.085, .03, .06];   // κορυφή κεφαλιού ως ποσοστό του ύψους της εικόνας
 
   function y(e, v) { e.style.transform = 'translate3d(0,' + v.toFixed(3) + '%,0)'; }
   function allagi(p, k) {
@@ -49,11 +52,31 @@
       g.style.transform = 'translate3d(0,' + ((1 - a) * 34 - b * 40).toFixed(2) + '%,0)'; op(g, a * (1 - b));
     });
   }
-  function praxi(p, fainetai, mesa, prox) {
+  /* Γεωμετρία από μνήμης: πού καταλήγει η μικρή λέξη (αριστερά από τα μαλλιά) και πόσο χαμηλά περιμένει η μορφή. */
+  var geo = '', teleytaio = 0;
+  function metra() {
+    var vw = innerWidth, vh = innerHeight, kl = vw + 'x' + vh; if (kl === geo) return; geo = kl;
+    P.forEach(function (p, i) {
+      var em = parseFloat(getComputedStyle(p.l).fontSize), a = p.gr[0], z = p.gr[p.gr.length - 1];
+      var x0 = p.l.offsetLeft + a.offsetLeft + .16 * em, w = z.offsetLeft + z.offsetWidth - a.offsetLeft - .32 * em;
+      var mw = p.m.offsetWidth, mh = p.m.offsetHeight, L = q(p.z, '.a').offsetLeft;
+      var xoros = vw / 2 - (.5 - ZONES[i][0]) * mw * 1.08 - L - Math.max(20, vw * .016);
+      p.sc = Math.min(.62, xoros / w); p.tx = L - p.sc * x0;
+      p.ty = vh * .37 - p.l.offsetTop - p.sc * .62 * em;
+      // κορυφή κεφαλιού ακριβώς κάτω από τη μεγάλη λέξη
+      var kato = i ? p.l.offsetTop + 1.19 * em : Math.max(p.l.offsetTop + 1.19 * em, on.offsetTop + 1.19 * parseFloat(getComputedStyle(on).fontSize));
+      // πρώτη οθόνη: το κεφάλι φαίνεται κάτω από το όνομα· στις άλλες πράξεις η μορφή περιμένει εκτός οθόνης, η λέξη στέκει μόνη στο κέντρο
+      p.pe = i ? mh * 1.02 : Math.max(0, kato - (vh - mh + KORYFI[i] * mh));
+      p.y0 = i ? vh * .53 - p.l.offsetTop - .62 * em : 0;
+    });
+  }
+  // s: 0 = λέξη μεγάλη στο κέντρο, μορφή χαμηλά · 1 = λέξη μικρή αριστερά, μορφή στη θέση της
+  function praxi(p, fainetai, mpainei, s, prox) {
     op(p.e, fainetai);
-    p.m.style.transform = 'translate3d(-50%,' + ((1 - mesa) * 7).toFixed(3) + 'svh,0) scale(' + (1 + prox * .08).toFixed(4) + ')';
-    p.l.style.transform = 'translate3d(' + K.lerp(3, -3, prox).toFixed(3) + 'vw,0,0)';
-    lexi(p.gr, mesa, 0); op(p.z, eo(r(mesa, .45, 1)));
+    var a = sm(r(s, 0, .55)), b = eo(r(s, .5, 1));
+    p.m.style.transform = 'translate3d(-50%,' + ((1 - b) * p.pe).toFixed(1) + 'px,0) scale(' + (1 + prox * .08).toFixed(4) + ')';
+    p.l.style.transform = 'translate3d(' + (a * p.tx).toFixed(1) + 'px,' + K.lerp(p.y0, p.ty, a).toFixed(1) + 'px,0) scale(' + K.lerp(1, p.sc, a).toFixed(4) + ')';
+    lexi(p.gr, mpainei, 0); op(p.z, eo(r(s, .75, 1)));
   }
   function kathari() {
     if (kathara) return; kathara = true;
@@ -65,18 +88,22 @@
     p.m.style.transformOrigin = '50% 100%';
     K.skini(p.m, { telos: 1, diarkeia: 3400, katofli: .62, grapse: function (k) { if (!S.classList.contains('sk-kylisi')) allagi(p, k); } });
   });
-  K.skini(S, { telos: 1, grapse: function (t) {
-    if (!S.classList.contains('sk-kylisi')) return kathari();
-    kathara = false;
-    var ex = r(t, .045, .095), gl = ku && ku.zei();
+  function grapse(t) {
+    teleytaio = t;
+    if (!S.classList.contains('sk-kylisi')) { geo = ''; return kathari(); }
+    kathara = false; metra();
+    var ex = r(t, .04, .09), gl = ku && ku.zei();
     op(eis, 1 - ex); eis.style.transform = 'translate3d(0,' + (-ex * 3).toFixed(3) + 'svh,0)';
-    lexi(onG, 1, r(t, .04, .11));
+    lexi(onG, 1, r(t, .035, .10));
     // με κουρτίνα η πράξη αλλάζει πίσω της, ακαριαία· χωρίς, σβήνει η μία μέσα στην άλλη
-    var f2 = gl ? +(t >= .395) : sm(r(t, .36, .43)), f3 = gl ? +(t >= .72) : sm(r(t, .685, .755));
-    praxi(P[0], 1 - f2, 1, r(t, 0, .42)); lexi(P[0].gr, r(t, .08, .15), 0); op(P[0].z, eo(r(t, .10, .15)));
-    praxi(P[1], f2 * (1 - f3), r(t, .395, .49), r(t, .395, .75));
-    praxi(P[2], f3, r(t, .72, .81), r(t, .72, 1));
-    allagi(P[0], r(t, .12, .30)); allagi(P[1], r(t, .47, .63)); allagi(P[2], r(t, .79, .94));
-    if (ku) { if (t < .56) ku(r(t, .32, .47), XALKINO); else ku(r(t, .65, .79), SKOURO); }
-  } });
+    var f2 = gl ? +(t >= .42) : sm(r(t, .385, .455)), f3 = gl ? +(t >= .755) : sm(r(t, .72, .79));
+    praxi(P[0], 1 - f2, r(t, .08, .14), r(t, .145, .235), r(t, .19, .46));
+    praxi(P[1], f2 * (1 - f3), r(t, .42, .48), r(t, .49, .60), r(t, .545, .79));
+    praxi(P[2], f3, r(t, .755, .815), r(t, .82, .91), r(t, .865, 1));
+    allagi(P[0], r(t, .23, .345)); allagi(P[1], r(t, .59, .69)); allagi(P[2], r(t, .90, .985));
+    if (ku) { if (t < .6) ku(r(t, .36, .48), XALKINO); else ku(r(t, .70, .81), SKOURO); }
+  }
+  K.skini(S, { telos: 1, grapse: grapse });
+  function xana() { geo = ''; requestAnimationFrame(function () { grapse(teleytaio); }); }
+  addEventListener('resize', xana); if (document.fonts && document.fonts.ready) document.fonts.ready.then(xana);
 })();
