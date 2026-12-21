@@ -410,14 +410,14 @@ def selida_arxiki(c):
     # Σκηνή κύλισης σε τρεις πράξεις (static/skini.js). Οι μορφές είναι αποκομμένες (διαφανές φόντο): sk-<όνομα>-prin/meta-720/1200.
     # Για νέα φωτογραφία: ζεύγος με ίδια στάση και κάδρο 4:5, αποκοπή φόντου, σβήσιμο στο κάτω 20 %.
     praxeis = [
-        ('balayage', 'balayage', t(c, 'Φως', 'Light'), '24vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Φως ζωγραφισμένο με το χέρι.', 'Light painted by hand.'),
-         t(c, 'Το balayage απλώνεται με πινέλο, τούφα τούφα, εκεί όπου θα έπεφτε ο ήλιος. Η ρίζα μένει φυσική και μεγαλώνει χωρίς γραμμή.', 'Balayage is applied with a brush, section by section, where the sun would naturally catch. The roots stay natural and grow out without a line.'),
+        ('balayage', 'balayage', t(c, 'Φως', 'Light'), '24vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), 'Balayage',
+         t(c, 'Το περνάμε με πινέλο, τούφα τούφα, εκεί που θα άνοιγε το μαλλί από τον ήλιο. Η ρίζα μένει στο φυσικό της και δεν κάνει γραμμή όταν μεγαλώνει.', 'We brush it on by hand, one section at a time, where the sun would lighten your hair anyway. Your roots stay natural, so there’s no line as it grows out.'),
          t(c, 'Μετά: balayage σε καστανά μαλλιά', 'After: balayage on brown hair')),
-        ('copper', 'entona', t(c, 'Χρώμα', 'Colour'), '23vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Από το ξεθωριασμένο στο χάλκινο.', 'From faded to copper.'),
-         t(c, 'Πρώτα ισορροπούμε τη βάση και μετά χτίζουμε τον τόνο σε στρώσεις. Έτσι το χάλκινο μένει ζεστό και στο φως της μέρας.', 'We first even out the base, then build the tone in layers. That way the copper stays warm in daylight too.'),
+        ('copper', 'entona', t(c, 'Χρώμα', 'Colour'), '23vw', t(c, 'Γυναικείο, χρώμα', 'Women, colour'), t(c, 'Χάλκινο', 'Copper'),
+         t(c, 'Όταν το παλιό χρώμα έχει ξεθωριάσει, δεν είναι παντού το ίδιο. Πρώτα ισιώνουμε τη βάση και μετά περνάμε το χάλκινο.', 'Faded colour is never the same all over. We even out the base first, then put the copper on.'),
          t(c, 'Μετά: χάλκινο χρώμα σε μακριά ίσια μαλλιά', 'After: copper colour on long straight hair')),
         ('fade', 'fade', t(c, 'Γραμμή', 'Contour'), '20vw' if c.lang == 'el' else '22vw', t(c, 'Ανδρικό, fade', 'Men, fade'), t(c, 'Ανδρικό κούρεμα', 'Men’s haircut'),
-         t(c, 'Η μηχανή ανεβαίνει σε διαβαθμίσεις και η μετάβαση δένει με ψαλίδι και χτένα. Στην κορυφή κρατάμε υφή.', 'The clipper works up in grades and the blend is finished with scissors and comb. We keep texture on top.'),
+         t(c, 'Στα πλάγια μηχανή, όλο και πιο κοντά προς τα κάτω. Το σβήσιμο το τελειώνουμε με ψαλίδι και χτένα, και πάνω αφήνουμε μήκος.', 'Clippers on the sides, shorter towards the neck. We finish the fade with scissors and comb and leave some length on top.'),
          t(c, 'Μετά: ανδρικό fade με υφή στην κορυφή', 'After: men’s fade with texture on top')),
     ]
     def morfi(k, alt, proti):
@@ -429,23 +429,24 @@ def selida_arxiki(c):
                 f'<span class="grammi" aria-hidden="true"><b>{t(c, "Μετά", "After")}</b><b>{t(c, "Πριν", "Before")}</b></span></div><div class="vasi"></div>')
     def praxi(i, x):
         k, yid, lex, lm, eid, tit, kei, alt = x
+        syn = {'balayage': t(c, 'Ραντεβού για balayage ›', 'Book balayage ›'), 'entona': t(c, 'Ραντεβού για χρώμα ›', 'Book colour ›'), 'fade': t(c, 'Ραντεβού για κούρεμα ›', 'Book a haircut ›')}[yid]
         onoma = f'<p class="lexi lexi-onoma" style="--l:23vw" aria-hidden="true"><span>{t(c, "Γιάννης", "Giannis")}</span></p>' if i == 0 else ''
         return f'''<article class="praxi p{i + 1}"><div class="fos"></div>{onoma}<p class="lexi" data-l="{lm}" style="--l:{lm}" aria-hidden="true"><span>{lex}</span></p>
   {morfi(k, alt, ' fetchpriority="high"' if i == 0 else '')}
-  <div class="lez"><div class="a"><p class="eid">{E(eid)}</p><h2>{E(tit)}</h2></div><div class="b"><p class="kei">{E(kei)}</p><p><a class="syndesmos" href="{u(c, '/kratisi/?y=' + yid)}">{t(c, 'Κλείσε αυτή την υπηρεσία ›', 'Book this service ›')}</a></p></div></div></article>'''
+  <div class="lez"><div class="a"><p class="eid">{E(eid)}</p><h2>{E(tit)}</h2></div><div class="b"><p class="kei">{E(kei)}</p><p><a class="syndesmos" href="{u(c, '/kratisi/?y=' + yid)}">{syn}</a></p></div></div></article>'''
     skini = f'''<section class="sk" id="skini" aria-label="{t(c, 'Τρεις αλλαγές: balayage, χάλκινο, ανδρικό κούρεμα', 'Three changes: balayage, copper, men’s haircut')}"><div class="sk-pin">
-  <div class="eis"><h1>{t(c, 'Κάθε πρόσωπο έχει τη δική του <em>χρυσή τομή.</em>', 'Every face has its own <em>golden ratio.</em>')}</h1><div class="dex"><p>{t(c,
-        'Κούρεμα, χρώμα και χτένισμα για άνδρες, γυναίκες και παιδιά, στη Μαυρομιχάλη 15 στην Πολίχνη.',
-        'Cuts, colour and styling for men, women and children at 15 Mavromichali St., Polichni, Thessaloniki.')}</p>{r_btn}</div></div>
+  <div class="eis"><h1>{t(c, 'Κομμωτήριο στην Πολίχνη, <em>για όλη την οικογένεια.</em>', 'A hair salon in Polichni, <em>for the whole family.</em>')}</h1><div class="dex"><p>{t(c,
+        'Κουρέματα, βαφές, χτενίσματα και θεραπείες. Θα μας βρεις Μαυρομιχάλη 15 και Ευκλείδη.',
+        'Cuts, colour, styling and treatments. You’ll find us at 15 Mavromichali and Efkleidou St., Thessaloniki.')}</p>{r_btn}</div></div>
   {''.join(praxi(i, x) for i, x in enumerate(praxeis))}
   <canvas class="kourtina" aria-hidden="true"></canvas>
 </div></section>'''
-    perig = {'kourema': t(c, 'Γυναικείο, ανδρικό και παιδικό, με γραμμή που ακολουθεί το πρόσωπο.', 'Women, men and children, with a line that follows the face.'),
-             'vafes-balayage': t(c, 'Από τη βαφή ρίζας ως το balayage, το ombré και τα έντονα χρώματα.', 'From root colour to balayage, ombré and vivid shades.'),
-             'xtenisma': t(c, 'Για κάθε μέρα, και βραδινό που κρατά ως το τέλος της βραδιάς.', 'For every day, and evening styles that last the night.'),
-             'therapeies': t(c, 'Κερατίνη, Olaplex και αναδόμηση για ταλαιπωρημένα μαλλιά.', 'Keratin, Olaplex and repair for damaged hair.')}
+    perig = {'kourema': t(c, 'Γυναικεία, ανδρικά και παιδικά.', 'Women, men and children.'),
+             'vafes-balayage': t(c, 'Ρίζα, ανταύγειες, balayage, ombré και έντονα χρώματα.', 'Roots, highlights, balayage, ombré and bold colours.'),
+             'xtenisma': t(c, 'Φορμάρισμα για κάθε μέρα, βραδινά και νυφικά.', 'Everyday blow-dries, evening styles and bridal hair.'),
+             'therapeies': t(c, 'Κερατίνη, Olaplex και αναδόμηση, όταν το μαλλί έχει ταλαιπωρηθεί.', 'Keratin, Olaplex and repair, for hair that’s been through a lot.')}
     pana = ''.join(f'''<li class="pano"><a href="{u(c, '/ypiresies/' + g['slug'] + '/')}">{eikona(c, g['foto'], '', sizes='(max-width: 1068px) 50vw, 45vw', vt='yp-' + g['id'])}<div><h3>{E(L(c, g, 'titlos_plires'))}</h3><p>{E(perig.get(g['slug']) or L(c, g, 'lead'))}</p></div></a></li>''' for g in c.yp['omades'])
-    ypiresies = f'''<section class="pana" data-sxima="skoteino" aria-labelledby="kf-t"><h2 id="kf-t" data-reveal>{t(c, 'Από το ψαλίδι <em>ως τη θεραπεία.</em>', 'From scissors <em>to treatment.</em>')}</h2><ul>{pana}</ul></section>'''
+    ypiresies = f'''<section class="pana" data-sxima="skoteino" aria-labelledby="kf-t"><h2 id="kf-t" data-reveal>{t(c, 'Τι κάνουμε <em>στο κομμωτήριο.</em>', 'What we do <em>at the salon.</em>')}</h2><ul>{pana}</ul></section>'''
     st = [[], [], []]
     for i, a in enumerate(c.anartiseis[:9]):
         st[i % 3].append(kartela_anartisis(c, a))
@@ -461,8 +462,8 @@ def selida_arxiki(c):
   <div class="omada-fos" aria-hidden="true"></div>
   <div class="wrap">
     {etiketa(t(c, 'Η ομάδα · Ραντεβού', 'The team · Booking'))}
-    <h2 id="om-t" class="dilosi" data-reveal>{t(c, 'Διάλεξε κομμωτή.<br class="d"> <em>Κλείσε σε ένα λεπτό.</em>', 'Choose your stylist.<br class="d"> <em>Book in a minute.</em>')}</h2>
-    <p class="hero-lead" data-reveal>{t(c, 'Βλέπεις τις ελεύθερες ώρες του καθενός και κλείνεις online, όποια ώρα κι αν είναι.', 'See each stylist’s free times and book online, at any hour.')}</p>
+    <h2 id="om-t" class="dilosi" data-reveal>{t(c, 'Κλείσε ραντεβού<br class="d"> <em>με όποιον θέλεις.</em>', 'Book with<br class="d"> <em>whoever you like.</em>')}</h2>
+    <p class="hero-lead" data-reveal>{t(c, 'Βλέπεις ποιες ώρες έχει ελεύθερες ο καθένας και κλείνεις από εδώ, χωρίς τηλέφωνο.', 'See when each of us is free and book right here, no phone call needed.')}</p>
     <div class="omada-plegma">{meli(c, megalo=True)}</div>
   </div>
 </section>'''
