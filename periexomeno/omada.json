@@ -27,16 +27,16 @@
   },
   {
     "id": "kommotis3",
-    "onoma": "Τρίτο μέλος",
-    "plires": "Όνομα από το κομμωτήριο",
-    "rolos": "Κομμωτής",
+    "onoma": "Κατερίνα",
+    "plires": "Κατερίνα",
+    "rolos": "Κομμώτρια",
     "eidikotita": "Κουρέματα, χτενίσματα, θεραπείες",
     "xroma": "#a8879c",
     "foto": "",
     "online": true,
-    "prosorino": true,
-    "onoma_en": "Third stylist",
+    "onoma_en": "Katerina",
     "rolos_en": "Stylist",
-    "eidikotita_en": "Cuts, styling, treatments"
+    "eidikotita_en": "Cuts, styling, treatments",
+    "arthro": "την"
   }
 ]

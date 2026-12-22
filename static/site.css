@@ -1078,3 +1078,26 @@ body.selida-kratisis{background:var(--ink)}
 .energeies{gap:14px;flex-wrap:wrap;align-items:center}
 .energeies .btn{min-width:210px;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:734px){.energeies{flex-direction:column;align-items:stretch}.energeies .btn{min-width:0;width:100%}}
+/* Ομάδα: 4 πλακίδια (3 κομμωτές + όποιος είναι ελεύθερος). Στο κινητό της αρχικής σε μία σειρά, συμπτυγμένα. */
+.omada-plegma{grid-template-columns:repeat(4,minmax(0,1fr))}
+.omada-kr .m-sy{display:none}
+@media (max-width:900px){.omada-plegma{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px;max-width:none}}
+@media (max-width:734px){
+ .omada-kr .omada-plegma{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:36px}
+ .omada-kr .melos{align-items:center;text-align:center}
+ .omada-kr .melos-foto,.omada-kr .melos-foto:has(.melos-mono){aspect-ratio:1;border-radius:14px}
+ .omada-kr .melos-mono{font-size:40px}
+ .omada-kr .melos-foto svg{width:70%;height:auto;margin:15%}
+ .omada-kr .melos-onoma{font-size:15px;line-height:1.2;margin-top:10px;min-height:2.4em;display:flex;align-items:flex-start;justify-content:center}
+ .omada-kr .melos-rolos{display:none}
+ .omada-kr .melos .btn{margin-top:auto;min-height:36px;padding:6px 4px;font-size:13px;border-radius:10px}
+ .omada-kr .m-pl{display:none}
+ .omada-kr .m-sy{display:inline}
+}
+@media (max-width:734px){
+ .kato-bara{padding:5px;gap:8px}
+ .kato-bara .btn{min-height:36px;font-size:14px;padding:0 10px}
+ .omada-kr .melos-onoma{font-size:15px;font-weight:400;min-height:3.6em;margin-top:8px}
+}
+br.m{display:none}
+@media (max-width:734px){br.m{display:inline}.omada-kr .melos-any .melos-onoma{font-size:13px}}

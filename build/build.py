@@ -266,6 +266,8 @@ def to_kommoti(c, k):
         return 'with ' + L(c, k, 'onoma')
     if k.get('prosorino'):
         return 'με ' + k['onoma'].lower()
+    if k.get('arthro'):
+        return f"με {k['arthro']} {k['onoma']}"
     return 'με τον ' + {'Γιάννης': 'Γιάννη', 'Παναγιώτης': 'Παναγιώτη'}.get(k['onoma'], k['onoma'])
 
 def kartela_anartisis(c, a):
@@ -509,16 +511,16 @@ def melos(c, k, megalo=False):
   <div class="melos-foto" style="--k:{k['xroma']}">{foto}</div>
   <h3 class="melos-onoma">{E(on)}</h3>
   <p class="melos-rolos">{E(L(c, k, 'rolos'))} · {E(L(c, k, 'eidikotita'))}</p>
-  <a class="{'btn' if megalo else 'syndesmos'}" href="{u(c, '/kratisi/?k=' + k['id'])}">{t(c, 'Ραντεβού', 'Book')} {E(to_kommoti(c, k))}{'' if megalo else ' ›'}</a>
+  <a class="{'btn' if megalo else 'syndesmos'}" href="{u(c, '/kratisi/?k=' + k['id'])}" aria-label="{t(c, 'Ραντεβού', 'Book')} {E(to_kommoti(c, k))}"><span class="m-pl">{t(c, 'Ραντεβού', 'Book')} {E(to_kommoti(c, k))}</span>{'<span class="m-sy" aria-hidden="true">' + t(c, 'Κλείσε', 'Book') + '</span>' if megalo else ' ›'}</a>
 </article>'''
 
 def meli(c, megalo=False):
     """οι κομμωτές με όνομα και, τελευταίο, το πλακίδιο «όποιος είναι ελεύθερος»"""
     any_ = f'''<article class="melos melos-any" data-melos>
   <div class="melos-foto">{spira_svg('spira-melos', grammes=False, gid='xg-any')}</div>
-  <h3 class="melos-onoma">{t(c, 'Όποιος είναι ελεύθερος', 'First available')}</h3>
+  <h3 class="melos-onoma">{t(c, 'Όποιος είναι<br class="m"> ελεύθερος', 'First<br class="m"> available')}</h3>
   <p class="melos-rolos">{t(c, 'Η πρώτη ελεύθερη ώρα, με όποιον από εμάς', 'The earliest free time, with any of us')}</p>
-  <a class="{'btn' if megalo else 'syndesmos'}" href="{u(c, '/kratisi/?k=any')}">{t(c, 'Πρώτη ελεύθερη ώρα', 'Earliest time')}{'' if megalo else ' ›'}</a>
+  <a class="{'btn' if megalo else 'syndesmos'}" href="{u(c, '/kratisi/?k=any')}" aria-label="{t(c, 'Πρώτη ελεύθερη ώρα', 'Earliest time')}"><span class="m-pl">{t(c, 'Πρώτη ελεύθερη ώρα', 'Earliest time')}</span>{'<span class="m-sy" aria-hidden="true">' + t(c, 'Κλείσε', 'Book') + '</span>' if megalo else ' ›'}</a>
 </article>'''
     return ''.join(melos(c, k, megalo) for k in c.omada if not k.get('prosorino')) + any_
 
