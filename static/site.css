@@ -325,9 +325,6 @@ html.js:not([data-kinisi]).kinisi-asfaleia .melos-foto{-webkit-mask-image:none;m
 
 /* ── 9. Εμπιστοσύνη ── */
 .mega-ar{font-style:italic;color:var(--cu)}
-.kar{margin-top:56px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.kar-track{display:flex;gap:20px;width:max-content;animation:kylisi 60s linear infinite}
-.kar:hover .kar-track,.kar:focus-within .kar-track,.kar:not(.orato) .kar-track{animation-play-state:paused}
 .kritiki{width:340px;padding:28px;border-radius:var(--r);background:var(--ink2);display:flex;flex-direction:column;gap:12px}
 .asteria{color:var(--cu-d);letter-spacing:2px}
 .kritiki p{font-size:15px;color:var(--fg2)}
@@ -858,8 +855,6 @@ body.selida-kratisis{background:var(--cream)}
 .kr-g{font:500 22px/1 var(--f-b);letter-spacing:-.01em;color:var(--cream)}
 .kr-ast{color:var(--cu-d);letter-spacing:.14em;font-size:15px}
 .kr-v{color:var(--fg2)}
-.kar{margin-top:36px}
-.kar-track{animation-duration:90s}
 .kritiki{width:min(360px,80vw);padding:26px 28px;background:transparent;border:0;border-left:1px solid rgba(217,180,74,.28);border-radius:0;gap:14px}
 .kritiki::before{display:none}
 .kritiki .asteria{font-size:12px}
@@ -1122,3 +1117,19 @@ body:has(.epafi-stoixeia) .ypo-orario{display:none}
  .omada-kr .melos .btn{align-self:stretch;margin-top:auto}
  .forma .btn{min-height:44px}
 }
+
+/* ═══ ΚΑΡΟΥΖΕΛ: φυσική οριζόντια κύλιση του περιηγητή (δάχτυλο, τροχός, πληκτρολόγιο). Η αυτόματη κίνηση στο animations.js ═══ */
+.kar{display:flex;gap:22px;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kar::-webkit-scrollbar{display:none}
+.kar>*{scroll-snap-align:start;flex-shrink:0}
+@media(hover:hover){.kar{cursor:grab}}
+.kar-roi,.kar-go{scroll-snap-type:none!important}
+.kar,.kar *{scroll-behavior:auto}
+.kar.syrsimo{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+/* λούπα: γεμάτη από άκρη σε άκρη από την αρχή, χωρίς περιθώριο */
+.kar-roi{padding-inline:0!important}
+
+/* κριτικές του κομμωτηρίου πάνω στο karouzel (ΜΗ-110: όχι ταινία με transform) */
+.kar-kritikes{margin-top:48px;gap:20px;padding:0;list-style:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.kar-kritikes .kritiki{flex:0 0 300px;width:auto}
+@media (max-width:734px){.kar-kritikes{margin-top:28px;gap:12px}.kar-kritikes .kritiki{flex-basis:78%;padding:20px}}

@@ -103,7 +103,8 @@
     });
 
     /* κινήσεις σε βρόχο: μόνο όταν φαίνονται */
-    D.querySelectorAll('[data-marquee], [data-kar]').forEach(function (m) {
+    if (window.Karouzel) D.querySelectorAll('[data-kar]').forEach(function (k) { Karouzel(k, { roi: 30 }, k.dataset.karEtiketa || ''); });
+    D.querySelectorAll('[data-marquee]').forEach(function (m) {
       new IntersectionObserver(function (en) { m.classList.toggle('orato', en[0].isIntersecting); }).observe(m);
     });
   });

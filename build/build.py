@@ -223,6 +223,7 @@ def kelyfos(c, path, titlos, perigrafi, soma, energo='', jsonld=None, sxima='sko
   <a class="btn" href="{u(c, '/kratisi/')}">{t(c, 'Ραντεβού', 'Book')}</a>
   <a class="btn btn-deyt" href="tel:{r['tilefono_e164']}">{t(c, 'Κλήση', 'Call')}</a>
 </nav>
+<script src="{u(c, '/static/karouzel.js')}?v={c.ekdosi}" defer></script>
 <script src="{u(c, '/static/site.js')}?v={c.ekdosi}" defer></script>
 {sc}
 </body>
@@ -482,8 +483,8 @@ def selida_arxiki(c):
     if kr:
         kart = ''.join(f'<li class="kritiki"><span class="asteria" aria-label="{k["asteria"]} {t(c, "αστέρια", "stars")}">{"★" * int(k["asteria"])}</span>'
                        f'<p>«{E(L(c, k, "keimeno"))}»</p><span class="kr-onoma">{E(L(c, k, "onoma"))} · {E(k.get("pigi", "Google"))}</span></li>' for k in kr)
-        kart2 = kart.replace('<li ', '<li aria-hidden="true" ')
-        kritikes_html = f'<div class="kar" data-kar><ul class="kar-track">{kart}{kart2}</ul></div>'
+        # features/karouzel: φυσική κύλιση (δάχτυλο, ποντίκι, πληκτρολόγιο) + αυτόματη λούπα· τα αντίγραφα τα φτιάχνει το karouzel.js (ΜΗ-110)
+        kritikes_html = f'<ul class="kar kar-kritikes" data-kar data-kar-etiketa="{t(c, "Κριτικές πελατών", "Customer reviews")}">{kart}</ul>'
     vath = r['vathmologia'] if c.lang == 'el' else r['vathmologia'].replace(',', '.')
     empistosyni = f'''<section class="enotita empistosyni" data-sxima="skoteino" aria-labelledby="em-t">
   <div class="wrap">
