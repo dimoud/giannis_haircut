@@ -113,3 +113,8 @@ html,body{overflow-x:clip}
 @media (max-width:359px){.eis .kou{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:1069px){.eis .kou .ik{display:none}.eis .kou .btn b{font-weight:inherit}}
 @media (max-width:389px){.eis .kou .btn{font-size:12px;gap:5px;padding:6px 8px}.eis .kou .ik{width:15px;height:15px}}
+/* Συμπύκνωση (22/12/2026) */
+.pana{padding-top:96px}.pana h2{margin-bottom:40px}
+.pano a{}
+@media (min-width:1069px){.pano a{height:min(62svh,560px)}.eis .kou{max-width:none;display:flex;flex-wrap:wrap;gap:10px}.eis .kou .btn{width:auto}}
+@media (max-width:1068px){.pana{padding-top:56px}.pana h2{margin-bottom:24px}.pano a{aspect-ratio:1}}

@@ -208,7 +208,7 @@ def kelyfos(c, path, titlos, perigrafi, soma, energo='', jsonld=None, sxima='sko
       <p><a href="tel:{r['tilefono_e164']}">{E(r['tilefono'])}</a> · <a href="mailto:{r['email']}">{E(r['email'])}</a></p>
       <p><a href="{r['instagram']}" rel="noopener" target="_blank">Instagram {E(r['instagram_onoma'])}</a></p>
     </div>
-    <div><p class="ypo-titlos">{t(c, 'Ωράριο', 'Opening hours')}</p><ul class="orario orario-syn">{orario_syn_html(c)}</ul></div>
+    <div class="ypo-orario"><p class="ypo-titlos">{t(c, 'Ωράριο', 'Opening hours')}</p><ul class="orario orario-syn">{orario_syn_html(c)}</ul></div>
     <div><p class="ypo-titlos">{t(c, 'Υπηρεσίες', 'Services')}</p><ul>{yp_links}<li><a href="{u(c, '/nyfiko-xtenisma/')}">{t(c, 'Νυφικό χτένισμα', 'Bridal hair')}</a></li></ul></div>
     <div><p class="ypo-titlos">{t(c, 'Πληροφορίες', 'Information')}</p><ul>
       <li><a href="{u(c, '/kratisi/')}">{t(c, 'Online κράτηση', 'Online booking')}</a></li>

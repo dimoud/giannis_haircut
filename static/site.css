@@ -1101,3 +1101,24 @@ body.selida-kratisis{background:var(--ink)}
 }
 br.m{display:none}
 @media (max-width:734px){br.m{display:inline}.omada-kr .melos-any .melos-onoma{font-size:13px}}
+/* ── Συμπύκνωση (22/12/2026): κουμπιά στο μέγεθος του κειμένου τους, ενότητες χωρίς κενά οθόνης ──
+   Κανόνες: κουμπί 44 px (κινητό 42), ποτέ πλάτος στήλης/οθόνης εκτός από υποβολή φόρμας στο κινητό·
+   πεδίο φόρμας 44 px· κενό ενότητας ≤ 120 px υπολογιστή, ≤ 56 px κινητό· ίδια πληροφορία μία φορά ανά σελίδα. */
+:root{--pad-t:120px;--pad-b:120px}
+@media (max-width:1068px){:root{--pad-t:88px;--pad-b:88px}}
+@media (max-width:734px){:root{--pad-t:56px;--pad-b:56px}}
+.btn{min-height:44px;padding:0 22px;font-size:14px}
+.btn-mikro{min-height:36px;padding:0 16px;font-size:13px}
+.menou .btn{min-height:40px;padding:0 18px}
+.omada-kr .omada-plegma{margin-top:48px}
+.omada-kr .melos .btn{width:auto;align-self:flex-start;margin-top:14px}
+.empistosyni{padding-top:calc(var(--pad-t) * .5);padding-bottom:calc(var(--pad-b) * .5)}
+.forma input,.forma textarea{min-height:44px;padding:10px 14px}
+.forma textarea{min-height:112px}
+body:has(.epafi-stoixeia) .ypo-orario{display:none}
+@media (max-width:734px){
+ .btn{min-height:42px;padding:0 18px}
+ .omada-kr .omada-plegma{margin-top:28px}
+ .omada-kr .melos .btn{align-self:stretch;margin-top:auto}
+ .forma .btn{min-height:44px}
+}
